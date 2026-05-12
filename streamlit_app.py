@@ -1,28 +1,20 @@
 import streamlit as st
 st.markdown("""
 <style>
-p{
-    font-size: 30px !important;
-}
+    p{
+        font-size: 30px !important;
+    }
     .stApp {
         margin-top:-6rem;
         margin-bottom: 0rem;
     }
         
-    button[data-testid="stNumberInputStepDown"],button[data-testid="stNumberInputStepUp"]{
-        padding-right: 50px;       
-        padding-left: 50px;  
-        border: 1px solid #a8a0a0; 
-        border-radius: 5px; 
-    }   
-    div[data-testid="stNumberInputContainer"], input[data-testid="stNumberInputField"]{
-            
-        height: 70px;        
-        font-size: 30px;
-    }  
-    div[data-testid="stNumberInputContainer"]:focus-within {
-        border-color: #1f80cf !important;
-        box-shadow: 0 0 10px rgba(31, 128, 207, 0.2);
+    div[data-baseweb="select"] input {
+        pointer-events: none; 
+    }
+    div[data-baseweb="select"] {
+        height: 70px;
+        font-size: 20px !important;
     }
             
     
@@ -41,7 +33,7 @@ st.divider()
 
 st.header("Monedas",text_alignment="center")
 st.space()
-numeros = [0,1,2,3,4,5,6,7,8,9,10,11]
+numeros = list(range(101))
 
 e2 = st.selectbox(options=numeros, label="2 Euros: ",index=0, placeholder="", key="2e")*2
 e1 = st.selectbox(options=numeros, label="1 Euros: ", placeholder="",key="1e")*1
